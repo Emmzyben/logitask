@@ -1,4 +1,5 @@
 import { type FormEvent, useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { useMarketingStyles } from '../hooks/useMarketingStyles';
 
 interface Props {
@@ -89,77 +90,124 @@ export function LandingPage({ onLogin, onRegister }: Props) {
   return (
     <div>
       {/* Header / Navbar & Hero */}
-      <section className="header_area">
-        <div className="header_navbar sticky" style={{ backgroundColor: 'rgba(255, 255, 255, 0.95)' }}>
-          <div className="container">
-            <div className="row">
-              <div className="col-lg-12">
-                <nav className="navbar navbar-expand-lg">
-                  <a className="navbar-brand d-flex align-items-center" href="#home" style={{ textDecoration: 'none' }}>
-                    <span
-                      style={{
-                        fontSize: '26px',
-                        fontWeight: 700,
-                        color: '#222222',
-                        letterSpacing: '-0.5px',
-                      }}
-                    >
-                      Logi<span style={{ color: '#EEC41E' }}>Task</span>
-                    </span>
-                  </a>
-                  <button
-                    className="navbar-toggler"
-                    type="button"
-                    onClick={() => setMobileMenuOpen((open) => !open)}
-                    aria-expanded={mobileMenuOpen}
-                    aria-controls="navbarSupportedContent"
-                    aria-label="Toggle navigation"
-                  >
-                    <span className="toggler-icon"></span>
-                    <span className="toggler-icon"></span>
-                    <span className="toggler-icon"></span>
-                  </button>
+      <section>
+        <header className="fixed left-0 top-0 z-[99] w-full border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
+          <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
+            <div className="flex min-h-16 items-center justify-between gap-4 py-2">
+              <a href="#home" className="shrink-0 text-[26px] font-bold tracking-tight text-[#222222] no-underline">
+                Logi<span className="text-[#EEC41E]">Task</span>
+              </a>
 
-                  <div
-                    className={`navbar-collapse sub-menu-bar justify-content-end ${mobileMenuOpen ? 'd-flex' : 'd-none'} d-lg-flex`}
-                    id="navbarSupportedContent"
-                  >
-                    <ul id="nav" className="navbar-nav ml-auto align-items-lg-center">
-                      <li className={`nav-item ${activeSection === 'home' ? 'active' : ''}`}>
-                        <a className="page-scroll" href="#home" onClick={() => { setActiveSection('home'); setMobileMenuOpen(false); }}>Home</a>
-                      </li>
-                      <li className={`nav-item ${activeSection === 'about' ? 'active' : ''}`}>
-                        <a className="page-scroll" href="#about" onClick={() => { setActiveSection('about'); setMobileMenuOpen(false); }}>About</a>
-                      </li>
-                      <li className={`nav-item ${activeSection === 'contact' ? 'active' : ''}`}>
-                        <a className="page-scroll" href="#contact" onClick={() => { setActiveSection('contact'); setMobileMenuOpen(false); }}>Contact</a>
-                      </li>
-                      <li className="nav-item ml-lg-3">
-                        <button
-                          type="button"
-                          onClick={() => { setMobileMenuOpen(false); onLogin(); }}
-                          className="btn btn-outline-primary btn-sm px-3 py-2"
-                        >
-                          Sign In
-                        </button>
-                      </li>
-                      <li className="nav-item ml-lg-2">
-                        <button
-                          type="button"
-                          onClick={() => { setMobileMenuOpen(false); onRegister(); }}
-                          className="main-btn"
-                          style={{ padding: '0 22px', height: '38px', lineHeight: '38px', fontSize: '14px' }}
-                        >
-                          Register
-                        </button>
-                      </li>
-                    </ul>
-                  </div>
-                </nav>
+              <div className="hidden items-center gap-2 lg:flex">
+                <a
+                  className={`rounded-md px-3 py-2 text-sm font-medium no-underline transition hover:bg-slate-50 ${
+                    activeSection === 'home' ? 'text-amber-700' : 'text-slate-700'
+                  }`}
+                  href="#home"
+                  aria-current={activeSection === 'home' ? 'page' : undefined}
+                  onClick={() => setActiveSection('home')}
+                >
+                  Home
+                </a>
+                <a
+                  className={`rounded-md px-3 py-2 text-sm font-medium no-underline transition hover:bg-slate-50 ${
+                    activeSection === 'about' ? 'text-amber-700' : 'text-slate-700'
+                  }`}
+                  href="#about"
+                  aria-current={activeSection === 'about' ? 'page' : undefined}
+                  onClick={() => setActiveSection('about')}
+                >
+                  About
+                </a>
+                <a
+                  className={`rounded-md px-3 py-2 text-sm font-medium no-underline transition hover:bg-slate-50 ${
+                    activeSection === 'contact' ? 'text-amber-700' : 'text-slate-700'
+                  }`}
+                  href="#contact"
+                  aria-current={activeSection === 'contact' ? 'page' : undefined}
+                  onClick={() => setActiveSection('contact')}
+                >
+                  Contact
+                </a>
+                <button
+                  type="button"
+                  onClick={onLogin}
+                  className="ml-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-50"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={onRegister}
+                  className="rounded-md bg-[#EEC41E] px-5 py-2 text-sm font-semibold text-[#222222] transition hover:bg-amber-400"
+                >
+                  Register
+                </button>
               </div>
+
+              <button
+                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-amber-400 lg:hidden"
+                type="button"
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-navigation"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              >
+                {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              </button>
             </div>
-          </div>
-        </div>
+
+            {mobileMenuOpen && (
+              <div id="mobile-navigation" className="border-t border-slate-200 pb-4 pt-2 lg:hidden">
+                <div className="flex flex-col gap-1">
+                  <a
+                    className={`rounded-md px-3 py-2.5 text-sm font-medium no-underline ${
+                      activeSection === 'home' ? 'bg-amber-50 text-amber-800' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                    href="#home"
+                    onClick={() => { setActiveSection('home'); setMobileMenuOpen(false); }}
+                  >
+                    Home
+                  </a>
+                  <a
+                    className={`rounded-md px-3 py-2.5 text-sm font-medium no-underline ${
+                      activeSection === 'about' ? 'bg-amber-50 text-amber-800' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                    href="#about"
+                    onClick={() => { setActiveSection('about'); setMobileMenuOpen(false); }}
+                  >
+                    About
+                  </a>
+                  <a
+                    className={`rounded-md px-3 py-2.5 text-sm font-medium no-underline ${
+                      activeSection === 'contact' ? 'bg-amber-50 text-amber-800' : 'text-slate-700 hover:bg-slate-50'
+                    }`}
+                    href="#contact"
+                    onClick={() => { setActiveSection('contact'); setMobileMenuOpen(false); }}
+                  >
+                    Contact
+                  </a>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => { setMobileMenuOpen(false); onLogin(); }}
+                      className="rounded-md border border-slate-300 px-3 py-2.5 text-sm font-semibold text-slate-800"
+                    >
+                      Sign In
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => { setMobileMenuOpen(false); onRegister(); }}
+                      className="rounded-md bg-[#EEC41E] px-3 py-2.5 text-sm font-semibold text-[#222222]"
+                    >
+                      Register
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
+          </nav>
+        </header>
 
         <div id="home" className="header_slider" style={{ position: 'relative' }}>
           <div
